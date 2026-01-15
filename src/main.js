@@ -10,6 +10,7 @@ scene.fog = new THREE.Fog(0x05070f, 12, 60);
 const renderer = new THREE.WebGLRenderer({ antialias: true, canvas });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.setClearColor(0x05070f, 1);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
 
 const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 200);
 camera.position.set(14, 16, 18);
@@ -48,24 +49,12 @@ const gradientMap = {
   "Ease In-Out": (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2)
 };
 
-let slabMesh = null;
-
 function buildTower() {
   towerGroup.clear();
 
   const floors = Math.max(1, Math.round(params.floors));
   const step = params.totalHeight / floors;
   const geometry = new THREE.BoxGeometry(1, 1, 1);
-  const material = new THREE.MeshStandardMaterial({
-    roughness: 0.35,
-    metalness: 0.15,
-    vertexColors: true
-  });
-
-  slabMesh = new THREE.InstancedMesh(geometry, material, floors);
-  slabMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-
-  const tempMatrix = new THREE.Matrix4();
   const tempPosition = new THREE.Vector3();
   const tempQuaternion = new THREE.Quaternion();
   const tempScale = new THREE.Vector3();
@@ -87,17 +76,18 @@ function buildTower() {
     tempQuaternion.setFromAxisAngle(new THREE.Vector3(0, 1, 0), twist);
     tempScale.set(params.baseSize * scale, params.slabThickness, params.baseSize * scale);
 
-    tempMatrix.compose(tempPosition, tempQuaternion, tempScale);
-    slabMesh.setMatrixAt(i, tempMatrix);
-
     const slabColor = colorBottom.clone().lerp(colorTop, t);
-    slabMesh.setColorAt(i, slabColor);
+    const material = new THREE.MeshStandardMaterial({
+      color: slabColor,
+      roughness: 0.35,
+      metalness: 0.15
+    });
+    const slab = new THREE.Mesh(geometry, material);
+    slab.position.copy(tempPosition);
+    slab.quaternion.copy(tempQuaternion);
+    slab.scale.copy(tempScale);
+    towerGroup.add(slab);
   }
-
-  slabMesh.instanceColor.needsUpdate = true;
-  slabMesh.instanceMatrix.needsUpdate = true;
-
-  towerGroup.add(slabMesh);
 }
 
 function resize() {
