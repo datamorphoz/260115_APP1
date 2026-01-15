@@ -49,3 +49,77 @@ body {
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
+
+.curve-modal {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(3, 5, 12, 0.18);
+  z-index: 10;
+}
+
+.curve-modal.hidden {
+  display: none;
+}
+
+.curve-card {
+  width: min(90vw, 420px);
+  background: rgba(10, 14, 32, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.curve-card.hidden {
+  display: none;
+}
+
+.curve-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: move;
+  user-select: none;
+}
+
+.curve-header button {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--ink);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.curve-header button:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.curve-footer {
+  margin-top: 10px;
+  font-size: 12px;
+  color: rgba(230, 236, 255, 0.7);
+}
+
+#curve-canvas {
+  width: 100%;
+  display: block;
+  border-radius: 12px;
+  background: #05070f;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  touch-action: none;
+}

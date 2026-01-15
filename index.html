@@ -9,6 +9,24 @@
     <div id="app">
       <canvas id="scene"></canvas>
       <div class="badge">Parametric Tower Generator</div>
+      <div id="curve-editor" class="curve-modal hidden" aria-hidden="true">
+        <div class="curve-card hidden" data-curve="rotation">
+          <div class="curve-header">
+            <span>Rotation Curve</span>
+            <button id="rotation-curve-close" type="button" aria-label="Close rotation curve">×</button>
+          </div>
+          <canvas id="rotation-curve-canvas" width="360" height="260"></canvas>
+          <div class="curve-footer">Drag the handles to shape the curve.</div>
+        </div>
+        <div class="curve-card hidden" data-curve="scale">
+          <div class="curve-header">
+            <span>Scale Curve</span>
+            <button id="scale-curve-close" type="button" aria-label="Close scale curve">×</button>
+          </div>
+          <canvas id="scale-curve-canvas" width="360" height="260"></canvas>
+          <div class="curve-footer">Drag the handles to shape the curve.</div>
+        </div>
+      </div>
     </div>
     <script type="module" src="/src/main.js"></script>
   </body>
